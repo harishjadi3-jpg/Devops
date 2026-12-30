@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2,
+                #ec4899
+            );
+            overflow-x: hidden;
+        }
+
+        /* Decorative background circles */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            z-index: 0;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle1 {
+            width: 350px;
+            height: 350px;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle2 {
+            width: 250px;
+            height: 250px;
+            bottom: -70px;
+            right: -50px;
+            animation-delay: 2s;
+        }
+
+        .circle3 {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* Main registration card */
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Left panel */
+
+        .left-panel {
+            background: linear-gradient(
+                145deg,
+                #4f46e5,
+                #7c3aed,
+                #a855f7
+            );
+            padding: 45px 35px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 50px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -140px;
+            right: -120px;
+        }
+
+        .left-panel::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            top: -60px;
+            right: -50px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .illustration {
+            font-size: 75px;
+            margin-bottom: 25px;
+        }
+
+        .left-panel h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .left-panel p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #e9ddff;
+        }
+
+        .features {
+            margin-top: 35px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.13);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Right panel */
+
+        .right-panel {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 30px;
+            color: #1e1b4b;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Form layout */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0 12px;
+            transition: 0.3s;
+        }
+
+        .input-box:focus-within {
+            border-color: #7c3aed;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(124,58,237,0.1);
+        }
+
+        .input-icon {
+            margin-right: 10px;
+            font-size: 17px;
+        }
+
+        input, select {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* Password visibility */
+
+        .toggle-password {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+        }
+
+        /* Password strength */
+
+        .strength-container {
+            margin-top: 3px;
+        }
+
+        .strength-bar {
+            width: 100%;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #strength {
+            width: 0%;
+            height: 100%;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        #strengthText {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #64748b;
+        }
+
+        /* Registration button */
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg,
+                #6366f1,
+                #9333ea
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(124,58,237,0.25);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(124,58,237,0.4);
+        }
+
+        .register-btn:active {
+            transform: scale(0.98);
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 850px) {
+
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .left-panel {
+                padding: 30px;
+            }
+
+            .left-panel h1 {
+                font-size: 32px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .illustration {
+                font-size: 45px;
+                margin-bottom: 10px;
+            }
+
+            .features {
+                display: none;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                border-radius: 18px;
+            }
+
+            .left-panel {
+                padding: 25px;
+            }
+
+            .left-panel h1 {
+                font-size: 27px;
+            }
+
+            .left-panel p {
+                font-size: 14px;
+            }
+
+            .right-panel {
+                padding: 25px 20px;
+            }
+
+            .right-panel h2 {
+                font-size: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .circle1 {
+                width: 180px;
+                height: 180px;
+            }
+
+            .circle2 {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <div class="brand">✦ MyPlatform</div>
+
+            <div class="illustration">🚀</div>
+
+            <h1>
+                Start your<br>
+                journey today.
+            </h1>
+
+            <p>
+                Create your account and discover a better,
+                faster and more connected experience.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    🔒 Secure and protected account
+                </div>
+
+                <div class="feature">
+                    ⚡ Quick and easy registration
+                </div>
+
+                <div class="feature">
+                    🌍 Access anywhere, anytime
+                </div>
+
+                <div class="feature">
+                    ✨ Modern user experience
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Fill in your details to get started.
+            </p>
+
+            <form id="registrationForm">
+
+                <div class="form-grid">
+
+                    <!-- Email -->
+
+                    <div class="form-group full-width">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">✉</span>
+
+                            <input type="email"
+                                   id="email"
+                                   placeholder="example@gmail.com"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">☎</span>
+
+                            <input type="tel"
+                                   id="phone"
+                                   placeholder="Phone number"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mobile -->
+
+                    <div class="form-group">
+
+                        <label for="mobile">Mobile Number</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">📱</span>
+
+                            <input type="tel"
+                                   id="mobile"
+                                   placeholder="Mobile number"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Gender -->
+
+                    <div class="form-group">
+
+                        <label for="gender">Gender</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">♙</span>
+
+                            <select id="gender" required>
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option value="Male">Male</option>
+
+                                <option value="Female">Female</option>
+
+                                <option value="Other">Other</option>
+
+                                <option value="Prefer not to say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Username -->
+
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">👤</span>
+
+                            <input type="text"
+                                   id="username"
+                                   placeholder="Choose username"
+                                   autocomplete="username"
+                                   minlength="3"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="form-group full-width">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">🔒</span>
+
+                            <input type="password"
+                                   id="password"
+                                   placeholder="Create a password"
+                                   minlength="8"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    aria-label="Show password"
+                                    onclick="togglePassword('password', this)">
+                                👁
+                            </button>
+
+                        </div>
+
+                        <div class="strength-container">
+
+                            <div class="strength-bar">
+                                <div id="strength"></div>
+                            </div>
+
+                            <p id="strengthText">
+                                Use at least 8 characters.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Confirm password -->
+
+                    <div class="form-group full-width">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-box">
+
+                            <span class="input-icon">🔐</span>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   placeholder="Re-enter password"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    aria-label="Show confirm password"
+                                    onclick="togglePassword('confirmPassword', this)">
+                                👁
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account →
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+            <p class="footer">
+                Already have an account?
+                <a href="#">Sign In</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const password = document.getElementById("password");
+        const confirmPassword =
+            document.getElementById("confirmPassword");
+
+        const strength = document.getElementById("strength");
+        const strengthText =
+            document.getElementById("strengthText");
+
+        const message = document.getElementById("message");
+
+        // Show or hide password
+
+        function togglePassword(id, button) {
+
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+                button.textContent = "🙈";
+                button.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                input.type = "password";
+                button.textContent = "👁";
+                button.setAttribute("aria-label", "Show password");
+            }
+        }
+
+        // Password strength indicator
+
+        password.addEventListener("input", function() {
+
+            const value = password.value;
+
+            let score = 0;
+
+            if (value.length >= 8) score++;
+            if (/[A-Z]/.test(value)) score++;
+            if (/[a-z]/.test(value)) score++;
+            if (/[0-9]/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+
+            if (value.length === 0) {
+
+                strength.style.width = "0%";
+                strengthText.innerText =
+                    "Use at least 8 characters.";
+
+            } else if (score <= 2) {
+
+                strength.style.width = "33%";
+                strength.style.background = "#ef4444";
+                strengthText.style.color = "#ef4444";
+                strengthText.innerText = "Weak password";
+
+            } else if (score <= 4) {
+
+                strength.style.width = "66%";
+                strength.style.background = "#f59e0b";
+                strengthText.style.color = "#f59e0b";
+                strengthText.innerText = "Medium password";
+
+            } else {
+
+                strength.style.width = "100%";
+                strength.style.background = "#22c55e";
+                strengthText.style.color = "#22c55e";
+                strengthText.innerText = "Strong password";
+            }
+
+            checkPasswordMatch();
+        });
+
+        // Confirm password validation
+
+        function checkPasswordMatch() {
+
+            if (
+                confirmPassword.value &&
+                password.value !== confirmPassword.value
+            ) {
+
+                confirmPassword.setCustomValidity(
+                    "Passwords do not match!"
+                );
+
+            } else {
+
+                confirmPassword.setCustomValidity("");
+            }
+        }
+
+        confirmPassword.addEventListener(
+            "input",
+            checkPasswordMatch
+        );
+
+        // Form submission
+
+        document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            checkPasswordMatch();
+
+            if (!this.reportValidity()) {
+                return;
+            }
+
+            const user = {
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                mobile: document.getElementById("mobile").value,
+                gender: document.getElementById("gender").value,
+                username: document.getElementById("username").value
+            };
+
+            message.style.color = "#16a34a";
+            message.innerText =
+                "✓ Registration successful!";
+
+            console.log("Registered user:", user);
+
+            // Send user details and password to backend
+            // using HTTPS when backend integration is added.
+        });
+
+    </script>
+
+</body>
+</html>
